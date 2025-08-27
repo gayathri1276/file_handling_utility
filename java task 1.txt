@@ -1,0 +1,70 @@
+import java.io.*;
+import java.util.*;
+
+public class FileHandler {
+
+  
+    public static void writeFile(String fileName, String content) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+            writer.write(content);
+            System.out.println(" File written successfully.");
+        } catch (IOException e) {
+            System.out.println(" Error writing file: " + e.getMessage());
+        }
+    }
+
+ 
+    public static void readFile(String fileName) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            System.out.println(" File content:");
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.out.println(" Error reading file: " + e.getMessage());
+        }
+    }
+
+    public static void modifyFile(String fileName, String newContent) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true))) {
+            writer.newLine(); 
+            writer.write(newContent);
+            System.out.println(" File modified successfully (content appended).");
+        } catch (IOException e) {
+            System.out.println(" Error modifying file: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String fileName = "example.txt"; // You can change file name
+
+        System.out.println("1. Write to File");
+        System.out.println("2. Read File");
+        System.out.println("3. Modify File");
+        System.out.print("Choose an option: ");
+        int choice = scanner.nextInt();
+        scanner.nextLine(); // consume newline
+
+        switch (choice) {
+            case 1:
+                System.out.print("Enter text to write: ");
+                String content = scanner.nextLine();
+                writeFile(fileName, content);
+                break;
+            case 2:
+                readFile(fileName);
+                break;
+            case 3:
+                System.out.print("Enter text to append: ");
+                String newContent = scanner.nextLine();
+                modifyFile(fileName, newContent);
+                break;
+            default:
+                System.out.println(" Invalid choice.");
+        }
+
+        scanner.close();
+    }
+}
